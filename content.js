@@ -5,7 +5,7 @@ const TBD = '待補';
 export const works = [
   { id: 'reach', t: '《雙手》', cat: '繪畫', img: 'img/reach.jpg', m: '油彩、畫布', s: '91 × 116.5 cm', y: '2025' },
   { id: 'cover', t: '《夏天的康乃馨》', cat: '複合媒材', img: 'img/cover-disc.jpg', m: '紙、黏土、美甲凝膠', s: '直徑 74 cm，圓形畫板', y: '2026' },
-  { id: 'summer', t: '《夏天的太陽花和繡球花》', cat: '複合媒材', img: 'img/summer.webp', m: '紙、黏土、美甲凝膠', s: '39 × 54 cm，共兩幅', y: '2026' }, // hangs as petal + blind, see layout.js
+  { id: 'summer', t: '《夏天的太陽花和繡球花》', cat: '複合媒材', img: 'img/summer.webp', m: '紙、黏土、美甲凝膠', s: '54 × 39 cm，共兩幅', y: '2026' }, // hangs as petal + blind, see layout.js
   { id: 'glow', t: '《曙光》', cat: '繪畫', img: 'img/glow.jpg', m: '油彩、畫布', s: '72.5 × 60.5 cm', y: '2024' },
   ...Array.from({ length: 12 }, (_, i) => { const n = String(i + 1).padStart(2, '0'); return { id: 'bead' + n, t: `《珠珠 ${n}》`, cat: '珠珠', img: `img/beads/b${n}.jpg`, m: TBD, s: TBD, y: TBD }; })
 ];
