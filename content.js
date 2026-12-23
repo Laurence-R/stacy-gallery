@@ -1,5 +1,5 @@
 // All the words and work data on the site. Edit here; the walls and the side panels both read from this file.
-export const artist = { name: '詹世淳', latin: 'Shi-Chung Chan', born: '2005 生於高雄', show: '詹世淳　個展', line: '無光之境', en: 'Where Light Dissolves' };
+export const artist = { name: '詹世淳', latin: 'Shih-Chun Chan', born: '2005 生於高雄', show: '詹世淳　個展', line: '無光之境', en: 'Where Light Dissolves' };
 const TBD = '待補';
 // media, size, year are the only details shown with a work
 export const works = [
