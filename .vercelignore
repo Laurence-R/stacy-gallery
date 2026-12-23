@@ -1,0 +1,4 @@
+# only needed to rebuild the pictures and models
+tools/
+models/*.glb
+README.md

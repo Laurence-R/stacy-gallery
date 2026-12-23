@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>無光之境｜詹世淳 個展</title>
+<meta name="claude:search" content="美術系學生的個人網站，做成一間可以自由走動的 3D 展廳。操作像第一人稱遊戲：移動滑鼠轉視角、W A S D 走動，按滾輪顯示鼠標點選單，手機用搖桿和滑動。訪客走近畫作與珠珠觀看媒材、尺寸、年份，牆上有最新消息、藝術履歷、個人介紹與聯絡方式。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
+</head>
+<body>
+<header>
+  <a class="name" href="#home" data-go="home">詹世淳</a>
+  <nav aria-label="主選單"><a href="#home" data-go="home">首頁</a><a href="#cv" data-go="cv">藝術履歷</a><a href="#about" data-go="about">個人介紹</a><a href="#works" data-go="works">作品集</a><a href="#contact" data-go="contact">聯絡方式</a></nav>
+</header>
+<main>
+  <div id="view" tabindex="0" role="application" aria-label="3D 展廳。用 W A S D 或方向鍵走動。點一下畫面後，移動滑鼠轉動視角，按滾輪或 Esc 顯示鼠標。也可以從上方選單的作品集選擇作品。"></div>
+  <div id="aim" aria-hidden="true"></div>
+  <div id="tip" aria-hidden="true"></div>
+  <p id="hint"><span class="mouse" id="say">點一下畫面開始參觀。移動滑鼠轉視角，用 W A S D 走動。</span><span class="finger">推左下角的圓盤走動，滑動畫面轉視角。點作品走近看。</span></p>
+  <div id="map"><div id="plan"></div><div class="maprow"><span id="where" aria-live="polite"></span><button type="button" id="help">操作方式</button></div></div>
+  <div id="stick" aria-hidden="true"><i></i></div>
+  <aside id="card" aria-live="polite"><h2 id="c-t"></h2><dl id="c-d"></dl><div class="btns"><button type="button" id="prev">上一件</button><button type="button" id="next">下一件</button><button type="button" id="leave" class="main">繼續參觀</button></div><p id="c-n">點一下繼續參觀，按滾輪顯示鼠標。</p></aside>
+  <aside id="sheet" inert><button type="button" id="close">關閉</button><div id="body" data-scroll tabindex="-1"></div></aside>
+  <div id="load">展廳準備中</div>
+  <div id="flat"></div>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
