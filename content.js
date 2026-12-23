@@ -22,11 +22,16 @@ export const cv = [
   ['獲獎', [['2022', '全國學生美術比賽普通班西畫組，優選'], ['', '全國學生美術比賽普通班平面設計組，優選'], ['', '全國學生美術比賽平面設計組，優選'], ['2021', '全國學生美術比賽普通班西畫組，優選']]],
   ['聯展（部分）', [['2025', '初熟的果子，國立彰化師範大學，彰化，台灣'], ['', '共振混血兒Th3 M!xed，國立彰化師範大學，彰化，台灣'], ['2023', '起藝點，國立彰化師範大學，彰化，台灣']]]
 ];
+// her own words: heading, text, and the same in English
 export const about = [
-  ['個人簡介', '喜歡在畫面裡「長出」東西：在粉彩畫上捏出立體的手指，讓指甲真的伸出畫框；也把亮粉、金箔和蕾絲封進樹脂，做成一顆顆能握在手心的小宇宙。'],
-  ['創作理念', '手是最誠實的身體部位。焦慮時會抓、害羞時會遮、珍惜時會捧著。我用重複、堆疊與變形的手，描繪人在壓力、期待與溫柔之間的拉扯。'],
-  ['創作脈絡與靈感來源', '日常裡的小動作、美甲文化中「被裝飾的手」、超現實主義繪畫中身體的變形，以及夜空。'],
-  ['創作媒材與風格', '油彩、畫布、紙、黏土、美甲凝膠與樹脂。']
+  ['個人簡介', '詹世淳，國立彰化師範大學美術系四年級。將美甲帶進當代創作，探索生活工藝與純藝術之間的對話。',
+    'Bio', 'Shih-Chun Chan is a senior in the Department of Fine Arts at National Changhua University of Education. Bringing nail art into contemporary practice, Chan explores the dialogue between everyday craft and fine art.'],
+  ['創作理念', '源於藝術來自生活的信念，凝視自我與日常感受，將私密情緒轉化為無邊界的個人宇宙與自由想像。',
+    'Artist Statement', 'Rooted in the belief that art comes from life, this practice reflects on the self and everyday sensations, transforming intimate emotions into a boundless personal cosmos and free imagination.'],
+  ['創作脈絡和靈感來源', '承接大三八件方形平面繪畫，受美甲與閉眼經驗啟發，逐步演變為蘊含光感層次的微型凝膠創作。',
+    'Context & Inspiration', 'Building on eight square paintings from junior year, and inspired by nail artistry and the sensations behind closed eyes, the work evolved into luminous, layered miniature gel pieces.'],
+  ['創作媒材與風格', '涵蓋平面繪畫與立體美甲凝膠創作，運用貓眼、碎鑽與暈染技法，風格深邃靜謐，暗色中透出細膩微光。',
+    'Medium & Style', 'Spanning 2D painting and three-dimensional nail gel works—using cat-eye, crushed diamond, and gradient techniques—the style is deep and serene, revealing subtle glimmers within the dark.']
 ];
 export const contact = { mail: 'stacychan20050331@gmail.com', links: [['Instagram', '@star_dream_nails', 'https://www.instagram.com/star_dream_nails/']] };
 // the five brushes from the videos: handle colour, length, widths, bristle colour, flat or round

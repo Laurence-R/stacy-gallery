@@ -88,7 +88,7 @@ export function buildScene(renderer, { reflect = true } = {}) {
 
   // ---- words on the walls
   const words = [];
-  const wrap = (g, text, w) => { const out = []; let line = ''; for (const ch of text) { if (g.measureText(line + ch).width > w && !'，。、；：」』）！？'.includes(ch)) { out.push(line); line = ch; } else line += ch; } out.push(line); return out; };
+  const wrap = (g, text, w) => { const out = []; let line = ''; for (const ch of text.match(/[\x21-\x7e]+—?\s?|[^]/gu)) { /* a Latin word stays whole */ if (g.measureText(line + ch).width > w && !'，。、；：」』）！？'.includes(ch)) { out.push(line); line = ch; } else line += ch; } out.push(line); return out; };
   function wallText(p, n, w, h, ppm, paint, o = {}) {
     const c = document.createElement('canvas'); c.width = Math.round(w * ppm); c.height = Math.round(h * ppm); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(8, maxA); t.premultiplyAlpha = true;
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), plain({ map: t, transparent: true, premultipliedAlpha: true, depthWrite: false })); m.position.set(p[0] + n[0] * .006, p[1], p[2] + n[2] * .006); m.rotation.y = Math.atan2(n[0], n[2]); scene.add(m);
@@ -107,7 +107,10 @@ export function buildScene(renderer, { reflect = true } = {}) {
     F(g, .26, HEAD, INK); g.fillText('藝術履歷', 0, .3); F(g, .15, HEAD, INK, 'right'); g.fillText(`${artist.name} ${artist.latin}`, w, .16); F(g, .09, BODY, SOFT, 'right'); g.fillText(artist.born, w, .36); rule(g, 0, .5, w);
     const xs = [0, 2.0, 4.1], ws = [1.95, 2.05, 2.5]; cv.forEach(([h, rows], i) => { const x = xs[i]; F(g, .15, HEAD, INK); g.fillText(h, x, .84); let y = 1.12; for (const [a, b] of rows) { F(g, .088, BODY, SOFT); g.fillText(a, x, y); F(g, .088, BODY, INK); for (const l of wrap(g, b, ws[i] - .3)) { g.fillText(l, x + .3, y); y += .14; } y += .07; } });
   }, { pick: { sheet: 'cv' }, label: '藝術履歷' });
-  wallText([10.4, 1.95, -5.4], [0, 0, -1], 6.6, 2.1, 300, (g, w) => { F(g, .26, HEAD, INK); g.fillText('個人介紹', 0, .3); rule(g, 0, .5, w); about.forEach(([h, t], i) => { const x = i * w / 4; F(g, .15, HEAD, INK); g.fillText(h, x, .86); F(g, .09, BODY, INK); wrap(g, t, w / 4 - .2).forEach((l, k) => g.fillText(l, x, 1.13 + k * .15)); }); }, { pick: { sheet: 'about' }, label: '個人介紹' });
+  wallText([10.4, 2.05, -5.4], [0, 0, -1], 6.6, 2.3, 300, (g, w) => {
+    F(g, .26, HEAD, INK); g.fillText('個人介紹', 0, .3); rule(g, 0, .46, w);
+    about.forEach(([h, t, hEn, tEn], i) => { const x = i * w / 4, cw = w / 4 - .2; F(g, .15, HEAD, INK); g.fillText(h, x, .76); F(g, .09, BODY, INK); wrap(g, t, cw).forEach((l, k) => g.fillText(l, x, .99 + k * .145)); F(g, .095, HEAD, INK); g.fillText(hEn, x, 1.52); F(g, .068, BODY, INK); wrap(g, tEn, cw).forEach((l, k) => g.fillText(l, x, 1.67 + k * .1)); });
+  }, { pick: { sheet: 'about' }, label: '個人介紹' });
   wallText([6.4, 1.72, -12.35], [1, 0, 0], 2.5, 1.5, 420, (g, w) => { F(g, .24, HEAD, INK); g.fillText('聯絡方式', 0, .3); rule(g, 0, .48, w); F(g, .15, HEAD, INK); g.fillText(contact.mail, 0, .82); F(g, .1, BODY, INK); contact.links.forEach((l, k) => g.fillText(`${l[0]} ${l[1]}`, 0, 1.1 + k * .2)); }, { pick: { sheet: 'contact' }, label: '聯絡方式' });
   wallText([14.4, .86, AXIS], [-1, 0, 0], 1.4, .3, 420, (g, w) => { F(g, .13, HEAD, INK, 'center', .03); g.fillText(artist.name, w / 2, .17); });
   wallText([studio.floor.x[0], studio.floor.y / 2, AXIS], [-1, 0, 0], 1.4, .09, 900, (g, w) => { F(g, .052, HEAD, '#e9e6df', 'center', .012); g.fillText(`${artist.name}的工作室`, w / 2, .064); });
