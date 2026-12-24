@@ -27,13 +27,16 @@ export const panels = [
 ];
 
 // where each work hangs. n = the direction it faces
+// Every work hangs at the same enlargement, so beside each other they are as large as in life. Lin wants them bigger than life; the labels give the real sizes.
+export const SCALE = 2.45;
+const real = (w, h) => ({ w: w * SCALE, h: h * SCALE }); // real size in metres
 export const hang = {
-  reach: { p: [0, 1.7, -14], n: [0, 0, 1], w: 2.5, h: 1.875, d: .05, shape: 'canvas' }, // sizes on the wall are Lin's choice: larger than life; the labels give the real ones
-  cover: { p: [-6, 1.65, -4.4], n: [1, 0, 0], w: 1.9, h: 1.9, d: .05, shape: 'disc' },
-  // one work in two parts, side by side as in her photo; the gap is 7 cm at the scale they hang here
+  reach: { p: [0, 1.75, -14], n: [0, 0, 1], ...real(1.165, .91), d: .05, shape: 'canvas' },
+  cover: { p: [-6, 1.65, -4.4], n: [1, 0, 0], ...real(.74, .74), d: .05, shape: 'disc' },
+  // one work in two parts, side by side as in her photo; the gap is 7 cm at the same enlargement. The painted board is the 54 x 39 cm (its size here goes with the photographs, right to half a per cent); the metal plate is behind it
   petal: { of: 'summer', p: [6, 1.65, -4.886], n: [-1, 0, 0], w: 1.2, h: 1.588, d: .015, shape: 'panel', board: { w: .796, h: .828, x: -.008, y: -.015, d: .05 } },
   blind: { of: 'summer', p: [6, 1.65, -3.514], n: [-1, 0, 0], w: 1.2, h: 1.588, d: .015, shape: 'panel', board: { w: .796, h: .828, x: .0105, y: -.01, d: .05 } },
-  glow:  { p: [0, 1.75, 0], n: [0, 0, -1], w: 1.8, h: 2.157, d: .06, shape: 'canvas' }, // on the back of the title wall
+  glow:  { p: [0, 1.7, 0], n: [0, 0, -1], ...real(.605, .725), d: .06, shape: 'canvas' }, // on the back of the title wall
   portrait: { p: [14.4, 1.65, AXIS], n: [-1, 0, 0], w: 1.05, h: 1.278, d: .03, shape: 'print' }
 };
 // twelve beads, each on its own plinth, six either side of the aisle

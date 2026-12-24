@@ -155,7 +155,7 @@ export function buildScene(renderer, { reflect = true } = {}) {
   const haze = round => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.filter = 'blur(5px)'; g.fillStyle = 'rgba(0,0,0,.34)'; if (round) { g.beginPath(); g.arc(64, 64, 50, 0, 7); g.fill(); } else g.fillRect(14, 14, 100, 100); return new THREE.CanvasTexture(c); };
   let left = 5.31; // where the first one starts; the gaps between them are equal
   featured.forEach(id => {
-    const i = works.findIndex(w => w.id === id), w = works[i], a = hang[id], round = a.shape === 'disc', g = new THREE.Group(), f = Math.min(.92 / a.w, .84 / a.h), W = a.w * f, H = a.h * f, d = .022, z = left - W / 2, map = tex(w.img);
+    const i = works.findIndex(w => w.id === id), w = works[i], a = hang[id], round = a.shape === 'disc', g = new THREE.Group(), f = .4 /* one scale for all three */, W = a.w * f, H = a.h * f, d = .022, z = left - W / 2, map = tex(w.img);
     left -= W + .27;
     if (round) {
       const geo = new THREE.CircleGeometry(W / 2, 96), uv = geo.attributes.uv; for (let n = 0; n < uv.count; n++) uv.setXY(n, .5 + (uv.getX(n) - .5) * .97, .5 + (uv.getY(n) - .5) * .97); // just inside the rim, so nothing of the photograph's background shows
