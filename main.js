@@ -4,6 +4,8 @@ import { rooms, doors, roomAt, free, AXIS } from './layout.js';
 import { artist, works, cats, news, cv, about, contact } from './content.js';
 
 const $ = id => document.getElementById(id), still = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(pointer: coarse)').matches;
+// the two phone layouts, in the same words as style.css
+const narrow = matchMedia('(max-width:760px) and (orientation:portrait),(max-width:760px) and (min-height:501px),(max-width:760px) and (pointer:fine),(max-width:760px) and (pointer:none)');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // ---- the words, as real text in the side panel
@@ -13,14 +15,14 @@ const html = {
   about: () => `<h2>個人介紹</h2>${about.map(([h, t, hEn, tEn]) => `<h3>${h}</h3><p>${esc(t)}</p><div class="en" lang="en"><h4>${esc(hEn)}</h4><p>${esc(tEn)}</p></div>`).join('')}`,
   works: () => `<h2>作品集</h2><div class="chips" role="group" aria-label="作品分類">${cats.map(c => `<button type="button" data-cat="${c}" aria-pressed="${c === cat}">${c}</button>`).join('')}</div><ul class="index">${works.map((w, i) => cat === '全部' || w.cat === cat ? `<li><button type="button" data-work="${i}"><img src="${w.img}" alt="" loading="lazy"${w.cat === '珠珠' || w.id === 'cover' ? ' class="round"' : ''}><span>${esc(w.t)}</span></button></li>` : '').join('')}</ul>`,
   contact: () => `<h2>聯絡方式</h2><p>展覽邀約、合作或收藏，歡迎來信。</p><p><a class="mail" href="mailto:${contact.mail}">${contact.mail}</a></p><h3>社群</h3><ul class="links">${contact.links.map(([t, n, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t} ${esc(n)}</a></li>`).join('')}</ul>`,
-  help: () => `<h2>操作方式</h2>${touch ? '<dl class="keys"><dt>左下角的圓盤</dt><dd>推著走動</dd><dt>在畫面上滑動</dt><dd>轉動視角</dd><dt>點地板</dt><dd>走到那裡</dd><dt>點作品</dt><dd>走到作品前</dd><dt>看作品時滑動</dt><dd>繞著作品看</dd><dt>兩指開合</dt><dd>靠近或退後</dd></dl>' : '<h3>參觀</h3><dl class="keys"><dt>點一下畫面</dt><dd>開始用滑鼠看</dd><dt>移動滑鼠</dt><dd>轉動視角</dd><dt>W A S D 或 ↑ ↓</dt><dd>走動</dd><dt>Shift</dt><dd>走快一點</dd><dt>轉動滾輪</dt><dd>往前或往後走</dd><dt>對準作品點一下</dt><dd>走到作品前</dd><dt>對準地板點一下</dt><dd>走到那裡</dd></dl><h3>看作品</h3><dl class="keys"><dt>移動滑鼠</dt><dd>繞著作品看</dd><dt>轉動滾輪</dt><dd>靠近或退後</dd><dt>點一下，或走動</dt><dd>繼續參觀</dd></dl><h3>點選單和按鈕</h3><dl class="keys"><dt>按一下滾輪</dt><dd>顯示鼠標，再按一次收起</dd><dt>Esc</dt><dd>也能顯示鼠標</dd></dl>'}`
+  help: () => `<h2>操作方式</h2>${touch ? '<dl class="keys"><dt>左下角的圓盤</dt><dd>推著走動</dd><dt>在畫面上滑動</dt><dd>轉動視角</dd><dt>點地板</dt><dd>走到那裡</dd><dt>點作品</dt><dd>走到作品前</dd><dt>看作品時滑動</dt><dd>繞著作品看</dd><dt>兩指開合</dt><dd>靠近或退後</dd>' + (document.fullscreenEnabled ? '<dt>手機橫拿</dt><dd>按「全螢幕」，畫面更大</dd>' : '') + '</dl>' : '<h3>參觀</h3><dl class="keys"><dt>點一下畫面</dt><dd>開始用滑鼠看</dd><dt>移動滑鼠</dt><dd>轉動視角</dd><dt>W A S D 或 ↑ ↓</dt><dd>走動</dd><dt>Shift</dt><dd>走快一點</dd><dt>轉動滾輪</dt><dd>往前或往後走</dd><dt>對準作品點一下</dt><dd>走到作品前</dd><dt>對準地板點一下</dt><dd>走到那裡</dd></dl><h3>看作品</h3><dl class="keys"><dt>移動滑鼠</dt><dd>繞著作品看</dd><dt>轉動滾輪</dt><dd>靠近或退後</dd><dt>點一下，或走動</dt><dd>繼續參觀</dd></dl><h3>點選單和按鈕</h3><dl class="keys"><dt>按一下滾輪</dt><dd>顯示鼠標，再按一次收起</dd><dt>Esc</dt><dd>也能顯示鼠標</dd></dl>'}`
 };
 let cat = '全部', open = null, walker = null, world = null;
 const spots = { home: [0, 7.4, 0, .035], news: [1.5, 3.8, -Math.PI / 2, .02], works: [0, -5.4, 0, .02], cv: [10.4, -8.08, 0, .04], about: [10.4, -11.32, Math.PI, .04], contact: [9.5, -12.35, Math.PI / 2, .02] };
 
 function inset() { // tell the camera which part of the window is covered
   if (!walker) return; document.body.classList.toggle('panel', !!open); const p = open ? $('sheet') : document.body.classList.contains('viewing') ? $('card') : null;
-  if (!p) return walker.setInset(0, 0); const side = innerWidth > 760;
+  if (!p) return walker.setInset(0, 0); const side = !narrow.matches;
   walker.setInset(side ? (p.offsetWidth + 24) / 2 : 0, side ? 0 : (p.offsetHeight + 12) / 2);
 }
 function sheet(id) {
@@ -52,6 +54,15 @@ $('prev').addEventListener('click', () => view((walker.s.item + works.length - 1
 $('next').addEventListener('click', () => view((walker.s.item + 1) % works.length));
 addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (walker && walker.look.on) walker.release(); else if (open) sheet(null); else if (walker) walker.leave(); });
 addEventListener('resize', inset);
+
+// ---- a phone held sideways: the menu opens from a button, and the browser's own bars can be put away
+const menu = on => { document.body.classList.toggle('menu', on); $('menu').setAttribute('aria-expanded', on); $('menu').textContent = on ? '收起' : '選單'; };
+$('menu').addEventListener('click', () => menu(!document.body.classList.contains('menu')));
+$('nav').addEventListener('click', () => menu(false)); $('view').addEventListener('pointerdown', () => menu(false));
+if (touch && document.fullscreenEnabled) {
+  $('full').hidden = false; $('full').addEventListener('click', () => { const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen({ navigationUI: 'hide' }); if (p) p.catch(() => {}); });
+  document.addEventListener('fullscreenchange', () => { const on = !!document.fullscreenElement; document.body.classList.toggle('full', on); $('full').textContent = on ? '離開全螢幕' : '全螢幕'; });
+}
 
 // ---- floor plan
 const NAMES = { lobby: '入口', hall: '主展廳', night: '暗房', artist: '藝術家的房間' }, SP = { lobby: 'home', hall: 'works' };
@@ -92,7 +103,7 @@ async function start() {
       if (on && walker.s.mode === 'focus') return walker.leave();
       if (!on) { if (u.pick && u.pick.sheet) return go(u.pick.sheet); walker.grab(); if (u.pick && u.pick.work !== walker.s.item) view(u.pick.work); return; }
     }
-    if (u.pick) { if (u.pick.work !== undefined) { if (u.pick.work !== walker.s.item) view(u.pick.work); } else go(u.pick.sheet); } else if (u.floor) { if (open && innerWidth <= 760) sheet(null); walker.walkTo(u.floor.x, u.floor.z, { quick: true, steer: !on }); } else if (walker.s.mode === 'focus') walker.leave();
+    if (u.pick) { if (u.pick.work !== undefined) { if (u.pick.work !== walker.s.item) view(u.pick.work); } else go(u.pick.sheet); } else if (u.floor) { if (open && narrow.matches) sheet(null); walker.walkTo(u.floor.x, u.floor.z, { quick: true, steer: !on }); } else if (walker.s.mode === 'focus') walker.leave();
   };
   let hover = null; el.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') hover = e.buttons ? null : e; }); el.addEventListener('pointerleave', () => { hover = null; });
   await world.ready; await Promise.race([Promise.all([document.fonts.ready]), new Promise(f => setTimeout(f, 1500))]);

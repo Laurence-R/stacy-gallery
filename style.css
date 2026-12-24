@@ -54,7 +54,8 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:16p
 #flat{display:none}
 .flat{overflow:auto;height:auto}.flat main{overflow:visible}.flat main>*{display:none}.flat #flat{display:block;max-width:880px;margin:auto;padding:48px 24px}.flat section{padding:40px 0;border-top:1px solid var(--line)}.flat section h2{font-size:30px}.flat nav{display:none}
 .viewing #map{opacity:0;pointer-events:none}
-@media(max-width:760px){
+/* narrow windows and upright phones; the same words are in main.js */
+@media (max-width:760px) and (orientation:portrait),(max-width:760px) and (min-height:501px),(max-width:760px) and (pointer:fine),(max-width:760px) and (pointer:none){
   header{padding:0 16px;justify-content:center}.name{padding:10px 0 0;font-size:20px}nav{width:100%;justify-content:space-between;gap:0 8px}nav a{font-size:14.5px;padding:10px 0}
   #map{left:auto;right:12px;top:12px;bottom:auto;width:132px;padding:7px}.room text{display:none}.maprow{margin-top:4px;font-size:13px;flex-wrap:wrap}#help{font-size:13px;padding:8px 0}
   #hint{bottom:164px}
@@ -65,4 +66,19 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:16p
 @media(pointer:coarse){#stick{display:grid}.mouse{display:none}.finger{display:inline}}
 @media(pointer:coarse) and (min-width:761px){#map{left:auto;right:20px}#card{top:40%}}
 @media(max-height:620px) and (min-width:761px){#map{width:170px}}
+/* a phone held sideways: the picture gets the whole height, the menu waits behind a button */
+#menu,#full{display:none;min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--pane);cursor:pointer;white-space:nowrap;font-size:15px}
+.full #full:not([hidden]){display:block;position:absolute;right:12px;top:max(6px,env(safe-area-inset-top));min-height:32px;padding:0 10px;font-size:13px}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:500px){
+  :root{--l:max(14px,env(safe-area-inset-left));--r:max(14px,env(safe-area-inset-right))}
+  header{position:absolute;left:var(--l);top:10px;min-height:0;padding:0;gap:8px;flex-wrap:nowrap;justify-content:flex-start;background:none;border:0;z-index:4}
+  header .name{display:none}#menu,#full:not([hidden]),.full #full:not([hidden]){display:block;position:static;min-height:40px;padding:0 14px;font-size:15px}
+  nav{display:none;order:2;gap:0;background:var(--pane);border:1px solid var(--line);padding:0 6px}nav a{padding:0 9px;line-height:36px;font-size:15px;border-width:1px}.menu nav{display:flex}#full{order:3}.menu #full:not([hidden]){display:none}
+  #map{left:auto;right:var(--r);top:10px;bottom:auto;width:124px;padding:6px}.room text{display:none}.maprow{margin-top:2px;font-size:13px}#where{display:none}#help{font-size:13px;padding:5px 0;margin:auto}
+  #stick{left:calc(var(--l) + 10px);bottom:18px;width:104px;height:104px}#stick i{width:46px;height:46px}
+  #hint{bottom:14px;padding:6px 16px;font-size:14px;max-width:calc(100% - 300px)}
+  #card{right:var(--r);top:50%;width:260px;padding:14px 16px}#card h2{font-size:20px;padding-bottom:8px}dl{margin:9px 0 12px;gap:2px 14px;font-size:14.5px;line-height:1.55}.btns{gap:6px}.btns button{padding:0 6px;min-height:40px}
+  .viewing #stick,.viewing header{opacity:0;visibility:hidden;pointer-events:none}
+  #sheet{width:min(400px,50%);padding-right:env(safe-area-inset-right)}#body{padding:16px 20px 28px}#body h2{font-size:25px;margin-bottom:14px}#close{right:var(--r);top:10px;min-height:40px}.me{width:46%}
+}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}

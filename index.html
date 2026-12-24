@@ -13,7 +13,8 @@
 <body>
 <header>
   <a class="name" href="#home" data-go="home">詹世淳</a>
-  <nav aria-label="主選單"><a href="#home" data-go="home">首頁</a><a href="#cv" data-go="cv">藝術履歷</a><a href="#about" data-go="about">個人介紹</a><a href="#works" data-go="works">作品集</a><a href="#contact" data-go="contact">聯絡方式</a></nav>
+  <button type="button" id="menu" aria-expanded="false" aria-controls="nav">選單</button><button type="button" id="full" hidden>全螢幕</button>
+  <nav id="nav" aria-label="主選單"><a href="#home" data-go="home">首頁</a><a href="#cv" data-go="cv">藝術履歷</a><a href="#about" data-go="about">個人介紹</a><a href="#works" data-go="works">作品集</a><a href="#contact" data-go="contact">聯絡方式</a></nav>
 </header>
 <main>
   <div id="view" tabindex="0" role="application" aria-label="3D 展廳。用 W A S D 或方向鍵走動。點一下畫面後，移動滑鼠轉動視角，按滾輪或 Esc 顯示鼠標。也可以從上方選單的作品集選擇作品。"></div>

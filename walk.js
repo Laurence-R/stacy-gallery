@@ -73,13 +73,16 @@ export function createWalker(cam, el, { still = false, onFocus = () => {}, onMov
 
   // ---- input
   const turn = (dx, dy) => { const { h } = view(), k = cam.fov * Math.PI / 180 / h * 1.15; if (s.mode === 'focus') { const o = s.orbit; o.az = o.az - dx * .0055; if (!o.free) o.az = o.az0 + clamp(wrapA(o.az - o.az0), -1.15, 1.15); o.el = clamp(o.el + dy * .004, o.elMin, o.elMax); } else { s.yaw -= dx * k; s.pitch = clamp(s.pitch - dy * k, -1.1, 1); if (s.path) s.path.yaw = null, s.path.looked = true; } };
+  // A finger has only the narrow side of the phone to move across, so its turn goes by the size of the screen, not by the
+  // height of the picture: one swipe over the narrow side turns about 115 degrees, the same upright and sideways.
+  const finger = () => s.mode === 'focus' ? 1 : 2 / clamp(Math.min(screen.width, screen.height), 320, 600) / (cam.fov * Math.PI / 180 / view().h * 1.15);
   const zoom = f => { const o = s.orbit; o.dTo = clamp(o.dTo * f, o.min, o.max); };
-  const pts = new Map(); let pinch = 0, moved = 0, click = null;
+  const pts = new Map(); let pinch = 0, moved = 0, last = 0, click = null;
   el.addEventListener('pointerdown', e => { if (e.button > 0) return; if (look.on && e.pointerType === 'mouse') { if (look.soft) lock(); click && click(e); return; } el.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); spin.x = spin.y = 0; if (pts.size === 1) moved = 0; if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); moved = 99; } });
   el.addEventListener('pointermove', e => { if (look.on && e.pointerType === 'mouse') return mouse(e); const p = pts.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; p[0] = e.clientX; p[1] = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
     if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (s.mode === 'focus' && pinch) zoom(pinch / d); pinch = d; return; }
-    if (moved > 6) { turn(dx, dy); spin.x = clamp(dx, -14, 14); spin.y = clamp(dy, -14, 14); el.classList.add('drag'); } });
-  const up = e => { if (!pts.delete(e.pointerId)) return; el.classList.remove('drag'); if (e.type === 'pointerup' && moved <= 6 && !pts.size && click) { spin.x = spin.y = 0; click(e); } if (pts.size < 2) pinch = 0; };
+    if (moved > 6) { const g = e.pointerType === 'mouse' ? 1 : finger(), x = dx * g, y = dy * (g > 1 ? 1 + (g - 1) * .6 : g), top = 14 * Math.max(1, Math.min(g, 2)); last = e.timeStamp; turn(x, y); spin.x = clamp(x, -top, top); spin.y = clamp(y, -top, top); el.classList.add('drag'); } });
+  const up = e => { if (!pts.delete(e.pointerId)) return; el.classList.remove('drag'); if (e.pointerType !== 'mouse' && e.timeStamp - last > 70) spin.x = spin.y = 0; /* a finger that had come to rest leaves no swing */ if (e.type === 'pointerup' && moved <= 6 && !pts.size && click) { spin.x = spin.y = 0; click(e); } if (pts.size < 2) pinch = 0; };
   el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
   el.addEventListener('wheel', e => { e.preventDefault(); const d = clamp(e.deltaY * (e.deltaMode ? 24 : 1), -120, 120); if (s.mode === 'focus') zoom(Math.exp(d * .0016)); else { stop(); s.push = clamp(s.push - d * .02, -4.2, 4.2); } onMove(); }, { passive: false });
   el.addEventListener('pointerleave', () => { look.edge = 0; }); el.addEventListener('pointerenter', () => { if (look.soft) hand.skip = 1; });
